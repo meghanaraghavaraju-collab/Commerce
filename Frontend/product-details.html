@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ShopEase | Product</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="logo">
+        SHOPEASE
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            NEW IN
+        </a>
+
+        <a href="products.html?category=WOMEN">
+            WOMEN
+        </a>
+
+        <a href="products.html?category=MEN">
+            MEN
+        </a>
+
+        <a href="products.html?category=BAGS">
+            BAGS
+        </a>
+
+        <a href="products.html?category=SHOES">
+            SHOES
+        </a>
+
+        <a href="products.html?category=ACCESSORIES">
+            ACCESSORIES
+        </a>
+
+        <a href="products.html?category=SALE">
+            SALE
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="products.html">
+            ⌕
+        </a>
+
+        <a href="profile.html">
+            ♙
+        </a>
+
+        <a href="wishlist.html">
+            ♡
+        </a>
+
+        <a href="cart.html">
+            🛍
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<main id="product-details">
+
+
+    <div class="product-details-image">
+
+        <img
+            id="detail-image"
+            src=""
+            alt="Product"
+        >
+
+    </div>
+
+
+
+    <div class="product-details-info">
+
+        <p id="detail-category">
+            COLLECTION
+        </p>
+
+
+        <h1 id="detail-name">
+            Loading...
+        </h1>
+
+
+        <p id="detail-price">
+            ₹0.00
+        </p>
+
+
+        <p id="detail-description">
+            Loading product information...
+        </p>
+
+
+        <p id="detail-stock">
+            Checking stock...
+        </p>
+
+
+
+        <div class="quantity-box">
+
+            <button id="quantity-minus">
+                −
+            </button>
+
+            <span id="quantity">
+                1
+            </span>
+
+            <button id="quantity-plus">
+                +
+            </button>
+
+        </div>
+
+
+
+        <button id="add-to-cart">
+            ADD TO CART
+        </button>
+
+
+        <button id="buy-now">
+            BUY NOW
+        </button>
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+const API_URL =
+    "http://localhost:8080/api/products";
+
+
+/* =========================================
+   INDIAN RUPEE
+========================================= */
+
+function formatPrice(amount) {
+
+    return "₹" +
+        Number(amount || 0).toLocaleString(
+            "en-IN",
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        );
+
+}
+
+
+/* =========================================
+   PRODUCT ID
+========================================= */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const productId =
+    params.get("id");
+
+
+let product = null;
+
+let quantity = 1;
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const detailImage =
+    document.getElementById(
+        "detail-image"
+    );
+
+
+const detailCategory =
+    document.getElementById(
+        "detail-category"
+    );
+
+
+const detailName =
+    document.getElementById(
+        "detail-name"
+    );
+
+
+const detailPrice =
+    document.getElementById(
+        "detail-price"
+    );
+
+
+const detailDescription =
+    document.getElementById(
+        "detail-description"
+    );
+
+
+const detailStock =
+    document.getElementById(
+        "detail-stock"
+    );
+
+
+const quantityDisplay =
+    document.getElementById(
+        "quantity"
+    );
+
+
+/* =========================================
+   LOAD PRODUCT
+========================================= */
+
+async function loadProduct() {
+
+    if (!productId) {
+
+        showError(
+            "Product not found."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(API_URL);
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to connect to backend"
+            );
+
+        }
+
+
+        const products =
+            await response.json();
+
+
+        product =
+            products.find(
+                item =>
+                    String(item.id) ===
+                    String(productId)
+            );
+
+
+        if (!product) {
+
+            showError(
+                "Product not found."
+            );
+
+            return;
+
+        }
+
+
+        displayProduct();
+
+    }
+
+
+    catch (error) {
+
+        console.error(error);
+
+
+        showError(
+            "Unable to load product. Make sure the backend is running."
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   DISPLAY
+========================================= */
+
+function displayProduct() {
+
+    detailImage.src =
+        product.imageUrl ||
+        "https://via.placeholder.com/700x800?text=ShopEase";
+
+
+    detailImage.alt =
+        product.name || "Product";
+
+
+    detailCategory.textContent =
+        product.category ||
+        "COLLECTION";
+
+
+    detailName.textContent =
+        product.name ||
+        "Product";
+
+
+    detailPrice.textContent =
+        formatPrice(product.price);
+
+
+    detailDescription.textContent =
+        product.description ||
+        "No description available.";
+
+
+    const stock =
+        Number(product.stock || 0);
+
+
+    if (stock > 0) {
+
+        detailStock.textContent =
+            stock +
+            " items available";
+
+        detailStock.style.color =
+            "#526b42";
+
+    }
+
+    else {
+
+        detailStock.textContent =
+            "Out of stock";
+
+        detailStock.style.color =
+            "#a33b32";
+
+
+        document.getElementById(
+            "add-to-cart"
+        ).disabled = true;
+
+
+        document.getElementById(
+            "buy-now"
+        ).disabled = true;
+
+    }
+
+
+    document.title =
+        "ShopEase | " +
+        product.name;
+
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+function showError(message) {
+
+    detailName.textContent =
+        "Product unavailable";
+
+
+    detailDescription.textContent =
+        message;
+
+
+    detailImage.src =
+        "https://via.placeholder.com/700x800?text=ShopEase";
+
+}
+
+
+/* =========================================
+   QUANTITY -
+========================================= */
+
+document
+    .getElementById("quantity-minus")
+    .addEventListener(
+        "click",
+        function() {
+
+            if (quantity > 1) {
+
+                quantity--;
+
+                quantityDisplay.textContent =
+                    quantity;
+
+            }
+
+        }
+    );
+
+
+/* =========================================
+   QUANTITY +
+========================================= */
+
+document
+    .getElementById("quantity-plus")
+    .addEventListener(
+        "click",
+        function() {
+
+            if (!product) {
+                return;
+            }
+
+
+            const stock =
+                Number(product.stock || 0);
+
+
+            if (
+                quantity < stock
+            ) {
+
+                quantity++;
+
+                quantityDisplay.textContent =
+                    quantity;
+
+            }
+
+        }
+    );
+
+
+/* =========================================
+   ADD TO CART
+========================================= */
+
+document
+    .getElementById("add-to-cart")
+    .addEventListener(
+        "click",
+        function() {
+
+            if (!product) {
+                return;
+            }
+
+
+            if (
+                Number(product.stock || 0) <= 0
+            ) {
+
+                return;
+
+            }
+
+
+            let cart =
+                JSON.parse(
+                    localStorage.getItem(
+                        "cart"
+                    )
+                ) || [];
+
+
+            const existingItem =
+                cart.find(
+                    item =>
+                        Number(item.id) ===
+                        Number(product.id)
+                );
+
+
+            if (existingItem) {
+
+                existingItem.quantity +=
+                    quantity;
+
+            }
+
+            else {
+
+                cart.push({
+
+                    id: product.id,
+
+                    name: product.name,
+
+                    price: Number(
+                        product.price || 0
+                    ),
+
+                    imageUrl:
+                        product.imageUrl,
+
+                    quantity: quantity
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+
+            alert(
+                product.name +
+                " added to cart"
+            );
+
+        }
+    );
+
+
+/* =========================================
+   BUY NOW
+========================================= */
+
+document
+    .getElementById("buy-now")
+    .addEventListener(
+        "click",
+        function() {
+
+            if (!product) {
+                return;
+            }
+
+
+            if (
+                Number(product.stock || 0) <= 0
+            ) {
+
+                return;
+
+            }
+
+
+            let cart =
+                JSON.parse(
+                    localStorage.getItem(
+                        "cart"
+                    )
+                ) || [];
+
+
+            const existingItem =
+                cart.find(
+                    item =>
+                        Number(item.id) ===
+                        Number(product.id)
+                );
+
+
+            if (existingItem) {
+
+                existingItem.quantity +=
+                    quantity;
+
+            }
+
+            else {
+
+                cart.push({
+
+                    id: product.id,
+
+                    name: product.name,
+
+                    price: Number(
+                        product.price || 0
+                    ),
+
+                    imageUrl:
+                        product.imageUrl,
+
+                    quantity: quantity
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+
+            window.location.href =
+                "cart.html";
+
+        }
+    );
+
+
+loadProduct();
+
+</script>
+
+
+</body>
+
+</html>

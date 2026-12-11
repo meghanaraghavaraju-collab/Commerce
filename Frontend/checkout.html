@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ShopEase | Delivery Address</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .checkout-page {
+            width: 86%;
+            max-width: 1100px;
+            margin: 50px auto 80px;
+        }
+
+        .checkout-title {
+            background: #eee4da;
+            padding: 45px;
+            margin-bottom: 35px;
+        }
+
+        .checkout-title p {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #77685d;
+            margin-bottom: 12px;
+        }
+
+        .checkout-title h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 42px;
+            font-weight: 400;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 35px;
+        }
+
+        .checkout-box {
+            background: #faf7f3;
+            border: 1px solid #ddd4cc;
+            padding: 30px;
+        }
+
+        .checkout-box h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: #665b53;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            min-height: 45px;
+            border: 1px solid #d5cbc2;
+            background: #fffdfa;
+            padding: 12px;
+            outline: none;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+        }
+
+        .form-group textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #8d6344;
+        }
+
+        .order-summary {
+            background: #faf7f3;
+            border: 1px solid #ddd4cc;
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .order-summary h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .summary-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2d9d1;
+        }
+
+        .summary-image {
+            width: 65px;
+            height: 80px;
+            background: #e5ddd5;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .summary-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .summary-details {
+            flex: 1;
+        }
+
+        .summary-details h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 15px;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .summary-details p {
+            font-size: 12px;
+            color: #776b63;
+            margin-bottom: 4px;
+        }
+
+        .summary-price {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 22px;
+            margin-top: 10px;
+            border-top: 1px solid #d5cbc2;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+        }
+
+        .continue-button {
+            width: 100%;
+            height: 50px;
+            margin-top: 25px;
+            background: #8d6344;
+            border: 1px solid #8d6344;
+            color: white;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .continue-button:hover {
+            background: #68462f;
+        }
+
+        .empty-checkout {
+            text-align: center;
+            padding: 80px 20px;
+            background: #faf7f3;
+            border: 1px solid #ddd4cc;
+        }
+
+        .empty-checkout h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .empty-checkout p {
+            color: #776b63;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            .checkout-page {
+                width: 92%;
+            }
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .checkout-title {
+                padding: 30px 25px;
+            }
+
+            .checkout-title h1 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <a href="index.html" class="logo">
+        SHOPEASE
+    </a>
+
+    <nav>
+
+        <a href="index.html">
+            NEW IN
+        </a>
+
+        <a href="products.html?category=WOMEN">
+            WOMEN
+        </a>
+
+        <a href="products.html?category=MEN">
+            MEN
+        </a>
+
+        <a href="products.html?category=BAGS">
+            BAGS
+        </a>
+
+        <a href="products.html?category=SHOES">
+            SHOES
+        </a>
+
+        <a href="products.html?category=ACCESSORIES">
+            ACCESSORIES
+        </a>
+
+        <a href="products.html?category=SALE">
+            SALE
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="products.html">
+            ⌕
+        </a>
+
+        <a href="profile.html">
+            ♙
+        </a>
+
+        <a href="wishlist.html">
+            ♡
+        </a>
+
+        <a href="cart.html">
+            🛍
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="checkout-page">
+
+
+    <section class="checkout-title">
+
+        <p>
+            CHECKOUT
+        </p>
+
+        <h1>
+            Delivery Address
+        </h1>
+
+    </section>
+
+
+    <div id="checkout-content">
+
+        <div class="checkout-layout">
+
+
+            <!-- DELIVERY FORM -->
+
+            <section class="checkout-box">
+
+                <h2>
+                    Delivery Information
+                </h2>
+
+
+                <form id="address-form">
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>
+                                First Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="firstName"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Last Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="lastName"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Address
+                        </label>
+
+                        <textarea
+                            id="address"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                State
+                            </label>
+
+                            <input
+                                type="text"
+                                id="state"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>
+                                PIN Code
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pin"
+                                maxlength="6"
+                                pattern="[0-9]{6}"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Country
+                            </label>
+
+                            <select id="country">
+
+                                <option value="India">
+                                    India
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="continue-button"
+                    >
+                        CONTINUE TO PAYMENT
+                    </button>
+
+
+                </form>
+
+            </section>
+
+
+            <!-- ORDER SUMMARY -->
+
+            <aside class="order-summary">
+
+                <h2>
+                    Your Order
+                </h2>
+
+                <div id="summary-items"></div>
+
+
+                <div class="summary-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <span id="summary-total">
+                        ₹0.00
+                    </span>
+
+                </div>
+
+            </aside>
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+
+/* =========================================
+   CART
+========================================= */
+
+const cart =
+    JSON.parse(
+        localStorage.getItem("cart")
+    ) || [];
+
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const summaryItems =
+    document.getElementById(
+        "summary-items"
+    );
+
+
+const summaryTotal =
+    document.getElementById(
+        "summary-total"
+    );
+
+
+
+/* =========================================
+   RUPEE FORMATTER
+========================================= */
+
+function formatINR(amount) {
+
+    return new Intl.NumberFormat(
+        "en-IN",
+        {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 2
+        }
+    ).format(Number(amount) || 0);
+
+}
+
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+
+/* =========================================
+   DISPLAY ORDER SUMMARY
+========================================= */
+
+function displaySummary() {
+
+
+    if (cart.length === 0) {
+
+        document.getElementById(
+            "checkout-content"
+        ).innerHTML = `
+
+            <div class="empty-checkout">
+
+                <h2>
+                    Your bag is empty
+                </h2>
+
+                <p>
+                    Add a product before continuing.
+                </p>
+
+                <a
+                    href="products.html"
+                    class="continue-button"
+                    style="
+                        display:inline-flex;
+                        width:auto;
+                        padding:0 25px;
+                        align-items:center;
+                        justify-content:center;
+                        text-decoration:none;
+                    "
+                >
+                    START SHOPPING
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+
+    summaryItems.innerHTML = "";
+
+
+
+    cart.forEach(item => {
+
+
+        const quantity =
+            Number(item.quantity || 1);
+
+
+        const price =
+            Number(item.price || 0);
+
+
+        const itemTotal =
+            price * quantity;
+
+
+        total += itemTotal;
+
+
+
+        const image =
+            item.imageUrl ||
+            "https://via.placeholder.com/100x120?text=ShopEase";
+
+
+
+        const div =
+            document.createElement(
+                "div"
+            );
+
+
+        div.className =
+            "summary-item";
+
+
+
+        div.innerHTML = `
+
+            <div class="summary-image">
+
+                <img
+                    src="${escapeHtml(image)}"
+                    alt="${escapeHtml(
+                        item.name || "Product"
+                    )}"
+                    onerror="
+                        this.src='https://via.placeholder.com/100x120?text=ShopEase'
+                    "
+                >
+
+            </div>
+
+
+            <div class="summary-details">
+
+                <h3>
+                    ${escapeHtml(
+                        item.name || "Product"
+                    )}
+                </h3>
+
+                <p>
+                    Quantity: ${quantity}
+                </p>
+
+                <p>
+                    ${formatINR(price)} each
+                </p>
+
+            </div>
+
+
+            <div class="summary-price">
+
+                ${formatINR(itemTotal)}
+
+            </div>
+
+        `;
+
+
+        summaryItems.appendChild(
+            div
+        );
+
+    });
+
+
+
+    summaryTotal.textContent =
+        formatINR(total);
+
+}
+
+
+
+/* =========================================
+   SUBMIT ADDRESS
+========================================= */
+
+document
+    .getElementById("address-form")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const address = {
+
+                firstName:
+                    document.getElementById(
+                        "firstName"
+                    ).value.trim(),
+
+                lastName:
+                    document.getElementById(
+                        "lastName"
+                    ).value.trim(),
+
+                phone:
+                    document.getElementById(
+                        "phone"
+                    ).value.trim(),
+
+                email:
+                    document.getElementById(
+                        "email"
+                    ).value.trim(),
+
+                address:
+                    document.getElementById(
+                        "address"
+                    ).value.trim(),
+
+                city:
+                    document.getElementById(
+                        "city"
+                    ).value.trim(),
+
+                state:
+                    document.getElementById(
+                        "state"
+                    ).value.trim(),
+
+                pin:
+                    document.getElementById(
+                        "pin"
+                    ).value.trim(),
+
+                country:
+                    document.getElementById(
+                        "country"
+                    ).value
+
+            };
+
+
+            localStorage.setItem(
+                "deliveryAddress",
+                JSON.stringify(address)
+            );
+
+
+            window.location.href =
+                "payment.html";
+
+        }
+    );
+
+
+
+/* =========================================
+   START
+========================================= */
+
+displaySummary();
+
+</script>
+
+
+</body>
+
+</html>

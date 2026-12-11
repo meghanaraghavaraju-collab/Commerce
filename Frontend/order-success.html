@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ShopEase | Order Confirmed</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .success-page {
+            width: 86%;
+            max-width: 850px;
+            margin: 70px auto 100px;
+        }
+
+        .success-box {
+            background: #faf7f3;
+            border: 1px solid #ddd4cc;
+            text-align: center;
+            padding: 65px 40px;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #e7eee2;
+            color: #526b42;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+
+        .success-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #77685d;
+            margin-bottom: 15px;
+        }
+
+        .success-box h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 42px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .success-box > p {
+            color: #776b63;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .order-number {
+            margin: 25px auto;
+            padding: 18px;
+            background: #eee4da;
+            max-width: 400px;
+            font-size: 13px;
+        }
+
+        .order-number strong {
+            display: block;
+            margin-top: 7px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+        }
+
+        .success-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .success-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 180px;
+            height: 48px;
+            padding: 0 20px;
+            background: #8d6344;
+            border: 1px solid #8d6344;
+            color: white;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .success-button.secondary {
+            background: transparent;
+            color: #68462f;
+        }
+
+        .success-button:hover {
+            background: #68462f;
+            color: white;
+        }
+
+        @media (max-width: 550px) {
+
+            .success-page {
+                width: 92%;
+            }
+
+            .success-box {
+                padding: 45px 20px;
+            }
+
+            .success-box h1 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <a href="index.html" class="logo">
+        SHOPEASE
+    </a>
+
+
+    <nav>
+
+        <a href="index.html">
+            NEW IN
+        </a>
+
+        <a href="products.html?category=WOMEN">
+            WOMEN
+        </a>
+
+        <a href="products.html?category=MEN">
+            MEN
+        </a>
+
+        <a href="products.html?category=BAGS">
+            BAGS
+        </a>
+
+        <a href="products.html?category=SHOES">
+            SHOES
+        </a>
+
+        <a href="products.html?category=ACCESSORIES">
+            ACCESSORIES
+        </a>
+
+        <a href="products.html?category=SALE">
+            SALE
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="products.html">
+            ⌕
+        </a>
+
+        <a href="profile.html">
+            ♙
+        </a>
+
+        <a href="wishlist.html">
+            ♡
+        </a>
+
+        <a href="cart.html">
+            🛍
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="success-page">
+
+    <section class="success-box">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+
+        <p class="success-label">
+            SHOPEASE
+        </p>
+
+
+        <h1>
+            Order Confirmed
+        </h1>
+
+
+        <p>
+            Thank you for shopping with ShopEase.
+            Your order has been successfully placed.
+        </p>
+
+
+        <div class="order-number">
+
+            Order Number
+
+            <strong id="order-number">
+                —
+            </strong>
+
+        </div>
+
+
+        <p id="delivery-message">
+            Your order will be delivered to your
+            saved delivery address.
+        </p>
+
+
+        <div class="success-buttons">
+
+            <a
+                href="orders.html"
+                class="success-button"
+            >
+                VIEW MY ORDERS
+            </a>
+
+
+            <a
+                href="products.html"
+                class="success-button secondary"
+            >
+                CONTINUE SHOPPING
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+const latestOrder =
+    JSON.parse(
+        localStorage.getItem(
+            "latestOrder"
+        )
+    );
+
+
+if (latestOrder) {
+
+    document.getElementById(
+        "order-number"
+    ).textContent =
+        latestOrder.orderNumber ||
+        "ShopEase Order";
+
+
+    if (
+        latestOrder.address
+    ) {
+
+        document.getElementById(
+            "delivery-message"
+        ).textContent =
+            "Your order will be delivered to " +
+            latestOrder.address.city +
+            ", " +
+            latestOrder.address.state +
+            ".";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | Create Account</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f4ef;
+            color: #211b17;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .site-header {
+            height: 78px;
+            background: #faf7f3;
+            border-bottom: 1px solid #ded7d0;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 5%;
+            gap: 40px;
+        }
+
+        .logo {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 29px;
+            letter-spacing: 6px;
+            white-space: nowrap;
+        }
+
+        .site-header nav {
+            flex: 1;
+
+            display: flex;
+            justify-content: center;
+
+            gap: 30px;
+        }
+
+        .site-header nav a {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .site-header nav a:hover {
+            color: #9a6b45;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 18px;
+        }
+
+        .header-icons a {
+            font-size: 19px;
+        }
+
+        .register-page {
+            min-height: calc(100vh - 78px);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 50px 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 950px;
+
+            background: #faf7f3;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            box-shadow:
+                0 15px 45px rgba(45, 34, 25, 0.08);
+        }
+
+        .register-image {
+            min-height: 620px;
+
+            position: relative;
+
+            background-image:
+                linear-gradient(
+                    rgba(40, 29, 21, 0.12),
+                    rgba(40, 29, 21, 0.25)
+                ),
+                url("https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1000&q=90");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .register-image-content {
+            position: absolute;
+
+            left: 40px;
+            right: 40px;
+            bottom: 45px;
+
+            color: white;
+        }
+
+        .register-image-content p {
+            font-size: 10px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .register-image-content h2 {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 38px;
+            font-weight: 400;
+
+            line-height: 1.1;
+        }
+
+        .register-form-area {
+            padding: 55px 60px;
+        }
+
+        .register-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+
+            color: #88786c;
+
+            margin-bottom: 15px;
+        }
+
+        .register-title {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 40px;
+            font-weight: 400;
+
+            margin-bottom: 10px;
+        }
+
+        .register-subtitle {
+            color: #766b64;
+
+            font-size: 13px;
+            line-height: 1.7;
+
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+
+            font-size: 10px;
+            letter-spacing: 1.5px;
+
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 46px;
+
+            border: 1px solid #d5cbc2;
+
+            background: #fffdfb;
+
+            padding: 0 14px;
+
+            outline: none;
+
+            font-size: 13px;
+        }
+
+        .form-group input:focus {
+            border-color: #8d6344;
+        }
+
+        .register-button {
+            width: 100%;
+            height: 50px;
+
+            border: none;
+
+            background: #8d6344;
+            color: white;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            margin-top: 8px;
+        }
+
+        .register-button:hover {
+            background: #68462f;
+        }
+
+        .register-message {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            background: #eee4da;
+
+            color: #68462f;
+
+            font-size: 11px;
+
+            text-align: center;
+        }
+
+        .login-text {
+            text-align: center;
+
+            margin-top: 25px;
+
+            font-size: 12px;
+
+            color: #766b64;
+        }
+
+        .login-link {
+            color: #8d6344;
+
+            font-weight: bold;
+
+            margin-left: 5px;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 800px) {
+
+            .site-header {
+                flex-wrap: wrap;
+
+                height: auto;
+
+                padding: 18px 5%;
+            }
+
+            .site-header nav {
+                order: 3;
+
+                flex-basis: 100%;
+
+                overflow-x: auto;
+
+                justify-content: flex-start;
+
+                padding-bottom: 5px;
+            }
+
+            .register-container {
+                grid-template-columns: 1fr;
+
+                max-width: 550px;
+            }
+
+            .register-image {
+                min-height: 300px;
+            }
+
+            .register-form-area {
+                padding: 45px 35px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .register-page {
+                padding: 20px 12px;
+            }
+
+            .register-image {
+                min-height: 250px;
+            }
+
+            .register-image-content {
+                left: 25px;
+                bottom: 25px;
+            }
+
+            .register-image-content h2 {
+                font-size: 30px;
+            }
+
+            .register-form-area {
+                padding: 35px 25px;
+            }
+
+            .register-title {
+                font-size: 34px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="logo">
+        SHOPEASE
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            NEW IN
+        </a>
+
+        <a href="products.html?category=WOMEN">
+            WOMEN
+        </a>
+
+        <a href="products.html?category=MEN">
+            MEN
+        </a>
+
+        <a href="products.html?category=BAGS">
+            BAGS
+        </a>
+
+        <a href="products.html?category=SHOES">
+            SHOES
+        </a>
+
+        <a href="products.html?category=ACCESSORIES">
+            ACCESSORIES
+        </a>
+
+        <a href="products.html?category=SALE">
+            SALE
+        </a>
+
+    </nav>
+
+    <div class="header-icons">
+
+        <a href="products.html">
+            ⌕
+        </a>
+
+        <a href="#">
+            ♡
+        </a>
+
+        <a href="cart.html">
+            🛍
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="register-page">
+
+    <div class="register-container">
+
+
+        <div class="register-image">
+
+            <div class="register-image-content">
+
+                <p>
+                    SHOP WITH SHOPEASE
+                </p>
+
+                <h2>
+                    Discover your
+                    signature style.
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="register-form-area">
+
+            <p class="register-label">
+                ACCOUNT
+            </p>
+
+            <h1 class="register-title">
+                Create Account
+            </h1>
+
+            <p class="register-subtitle">
+                Join ShopEase and make your
+                shopping experience personal.
+            </p>
+
+
+            <form id="register-form">
+
+
+                <div class="form-group">
+
+                    <label for="name">
+                        FULL NAME
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        EMAIL ADDRESS
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        PASSWORD
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="confirm-password">
+                        CONFIRM PASSWORD
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        placeholder="Confirm your password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="register-button"
+                >
+                    CREATE ACCOUNT
+                </button>
+
+
+                <div
+                    id="register-message"
+                    class="register-message"
+                ></div>
+
+            </form>
+
+
+            <p class="login-text">
+
+                Already have an account?
+
+                <a
+                    href="login.html"
+                    class="login-link"
+                >
+                    SIGN IN
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+const registerForm =
+    document.getElementById(
+        "register-form"
+    );
+
+const message =
+    document.getElementById(
+        "register-message"
+    );
+
+
+registerForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+
+        const name =
+            document.getElementById(
+                "name"
+            ).value.trim();
+
+
+        const email =
+            document.getElementById(
+                "email"
+            ).value.trim();
+
+
+        const password =
+            document.getElementById(
+                "password"
+            ).value;
+
+
+        const confirmPassword =
+            document.getElementById(
+                "confirm-password"
+            ).value;
+
+
+        if (
+            password !==
+            confirmPassword
+        ) {
+
+            showMessage(
+                "Passwords do not match."
+            );
+
+            return;
+        }
+
+
+        /*
+         * Temporary frontend account.
+         * We can connect this to
+         * Spring Boot + MySQL next.
+         */
+
+        localStorage.setItem(
+            "userName",
+            name
+        );
+
+        localStorage.setItem(
+            "userEmail",
+            email
+        );
+
+        localStorage.setItem(
+            "loggedIn",
+            "true"
+        );
+
+
+        showMessage(
+            "Account created successfully!"
+        );
+
+
+        setTimeout(
+            function() {
+
+                window.location.href =
+                    "index.html";
+
+            },
+            900
+        );
+
+    }
+);
+
+
+function showMessage(text) {
+
+    message.textContent = text;
+
+    message.style.display =
+        "block";
+}
+
+</script>
+
+</body>
+
+</html>

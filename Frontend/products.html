@@ -1,0 +1,1231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* SUBCATEGORY SECTION */
+
+        .subcategory-section {
+            padding: 35px 5%;
+            background: #fff;
+        }
+
+        .subcategory-heading {
+            margin-bottom: 22px;
+        }
+
+        .subcategory-heading h2 {
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subcategory-heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .subcategory-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 18px;
+        }
+
+        .subcategory-card {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            text-align: center;
+            padding: 0;
+        }
+
+        .subcategory-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .subcategory-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .subcategory-card span {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .subcategory-card.active img {
+            outline: 2px solid #222;
+            outline-offset: 3px;
+        }
+
+        .subcategory-card.active span {
+            text-decoration: underline;
+        }
+
+        .subcategory-clear {
+            display: none;
+            margin-top: 20px;
+            padding: 9px 18px;
+            border: 1px solid #222;
+            background: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .subcategory-clear.show {
+            display: inline-block;
+        }
+
+        .products-section {
+            padding-top: 25px;
+        }
+
+        @media (max-width: 1000px) {
+            .subcategory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .subcategory-section {
+                padding: 25px 4%;
+            }
+
+            .subcategory-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .subcategory-card img {
+                height: 170px;
+            }
+
+            .subcategory-heading h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="logo">
+        SHOPEASE
+    </div>
+
+    <nav>
+
+        <a href="index.html">NEW IN</a>
+
+        <a href="products.html?category=WOMEN">WOMEN</a>
+
+        <a href="products.html?category=MEN">MEN</a>
+
+        <a href="products.html?category=BAGS">BAGS</a>
+
+        <a href="products.html?category=SHOES">SHOES</a>
+
+        <a href="products.html?category=ACCESSORIES">ACCESSORIES</a>
+
+        <a href="products.html?category=SALE">SALE</a>
+
+    </nav>
+
+    <div class="header-icons">
+
+        <a href="products.html">⌕</a>
+
+        <a href="profile.html">♙</a>
+
+        <a href="wishlist.html">♡</a>
+
+        <a href="cart.html">🛍</a>
+
+    </div>
+
+</header>
+
+
+<main class="products-page">
+
+    <!-- PAGE HEADING -->
+
+    <section class="products-hero">
+
+        <div>
+
+            <p class="section-label">SHOP</p>
+
+            <h1 id="page-title">All Products</h1>
+
+            <p id="page-description">
+                Discover our latest collection.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- WOMEN AND MEN SUBCATEGORIES -->
+
+    <section
+        class="subcategory-section"
+        id="subcategory-section"
+        style="display:none;"
+    >
+
+        <div class="subcategory-heading">
+
+            <h2 id="subcategory-heading">
+                Explore Categories
+            </h2>
+
+            <p id="subcategory-description">
+                Find your favourite styles.
+            </p>
+
+        </div>
+
+        <div
+            class="subcategory-grid"
+            id="subcategory-grid"
+        >
+
+        </div>
+
+        <button
+            class="subcategory-clear"
+            id="subcategory-clear"
+            type="button"
+        >
+            VIEW ALL PRODUCTS
+        </button>
+
+    </section>
+
+
+    <!-- PRODUCTS AND FILTERS -->
+
+    <section class="products-section">
+
+        <aside class="filters">
+
+            <h2>FILTERS</h2>
+
+            <div class="filter-group">
+
+                <h3>Category</h3>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Women"
+                        class="category-filter"
+                    >
+                    Women
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Men"
+                        class="category-filter"
+                    >
+                    Men
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Bags"
+                        class="category-filter"
+                    >
+                    Bags
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Shoes"
+                        class="category-filter"
+                    >
+                    Shoes
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="Accessories"
+                        class="category-filter"
+                    >
+                    Accessories
+                </label>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <h3>Price</h3>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="under1000"
+                        class="price-filter"
+                    >
+                    Under ₹1,000
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="1000-2000"
+                        class="price-filter"
+                    >
+                    ₹1,000 - ₹2,000
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="2000-3000"
+                        class="price-filter"
+                    >
+                    ₹2,000 - ₹3,000
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="above3000"
+                        class="price-filter"
+                    >
+                    Above ₹3,000
+                </label>
+
+            </div>
+
+        </aside>
+
+
+        <section class="products-content">
+
+            <div class="products-toolbar">
+
+                <span id="product-count">
+                    0 Products
+                </span>
+
+                <select id="sort-products">
+
+                    <option value="">Sort By</option>
+
+                    <option value="low">
+                        Price: Low to High
+                    </option>
+
+                    <option value="high">
+                        Price: High to Low
+                    </option>
+
+                    <option value="name">
+                        Name
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                id="products-grid"
+                class="products-grid"
+            >
+
+            </div>
+
+
+            <div
+                id="no-products"
+                class="no-products"
+                style="display:none;"
+            >
+
+                <h2>No products found</h2>
+
+                <p>Try changing your filters.</p>
+
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+
+<script>
+
+const API_URL = "http://localhost:8080/api/products";
+
+
+/* =====================================
+   URL PARAMETERS
+===================================== */
+
+const urlParams = new URLSearchParams(
+    window.location.search
+);
+
+const selectedCategory = (
+    urlParams.get("category") || ""
+).toUpperCase();
+
+let selectedSubcategory =
+    urlParams.get("subcategory") || "";
+
+
+/* =====================================
+   VARIABLES
+===================================== */
+
+let allProducts = [];
+
+let filteredProducts = [];
+
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const productsGrid =
+    document.getElementById("products-grid");
+
+const productCount =
+    document.getElementById("product-count");
+
+const noProducts =
+    document.getElementById("no-products");
+
+const sortProducts =
+    document.getElementById("sort-products");
+
+const pageTitle =
+    document.getElementById("page-title");
+
+const pageDescription =
+    document.getElementById("page-description");
+
+const subcategorySection =
+    document.getElementById("subcategory-section");
+
+const subcategoryGrid =
+    document.getElementById("subcategory-grid");
+
+const subcategoryHeading =
+    document.getElementById("subcategory-heading");
+
+const subcategoryDescription =
+    document.getElementById("subcategory-description");
+
+const subcategoryClear =
+    document.getElementById("subcategory-clear");
+
+
+/* =====================================
+   PRICE FORMAT
+===================================== */
+
+function formatPrice(amount) {
+
+    return "₹" + Number(amount || 0).toLocaleString(
+        "en-IN",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
+
+
+/* =====================================
+   SUBCATEGORY DATA
+===================================== */
+
+const subcategories = {
+
+    WOMEN: [
+
+        {
+            name: "Tops",
+            keywords: ["top", "blouse", "camisole"],
+            image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600"
+        },
+
+        {
+            name: "Dresses",
+            keywords: ["dress", "gown"],
+            image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"
+        },
+
+        {
+            name: "Jeans",
+            keywords: ["jeans", "denim"],
+            image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600"
+        },
+
+        {
+            name: "Kurtis",
+            keywords: ["kurti", "kurta"],
+            image: "https://images.unsplash.com/photo-1583391733956-6c78276477e4?w=600"
+        },
+
+        {
+            name: "Sarees",
+            keywords: ["saree", "sari"],
+            image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
+        },
+
+        {
+            name: "Skirts",
+            keywords: ["skirt"],
+            image: "https://images.unsplash.com/photo-1582142306909-195724d33ffc?w=600"
+        }
+
+    ],
+
+
+    MEN: [
+
+        {
+            name: "T-Shirts",
+            keywords: ["t-shirt", "tshirt", "tee"],
+            image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+        },
+
+        {
+            name: "Shirts",
+            keywords: ["shirt"],
+            image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600"
+        },
+
+        {
+            name: "Jeans",
+            keywords: ["jeans", "denim"],
+            image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
+        },
+
+        {
+            name: "Trousers",
+            keywords: ["trouser", "pant"],
+            image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600"
+        },
+
+        {
+            name: "Jackets",
+            keywords: ["jacket"],
+            image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
+        },
+
+        {
+            name: "Shorts",
+            keywords: ["shorts"],
+            image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=600"
+        }
+
+    ]
+
+};
+
+
+/* =====================================
+   PAGE TITLE
+===================================== */
+
+function setPageTitle() {
+
+    const titles = {
+
+        WOMEN: [
+            "Women",
+            "Discover our latest women's collection."
+        ],
+
+        MEN: [
+            "Men",
+            "Discover our latest men's collection."
+        ],
+
+        BAGS: [
+            "Bags",
+            "Discover our latest bags."
+        ],
+
+        SHOES: [
+            "Shoes",
+            "Discover our latest shoes."
+        ],
+
+        ACCESSORIES: [
+            "Accessories",
+            "Discover our latest accessories."
+        ],
+
+        SALE: [
+            "Sale",
+            "Discover our latest sale collection."
+        ]
+
+    };
+
+
+    if (!selectedCategory) {
+
+        pageTitle.textContent = "All Products";
+
+        pageDescription.textContent =
+            "Discover our latest collection.";
+
+        return;
+
+    }
+
+
+    if (titles[selectedCategory]) {
+
+        pageTitle.textContent =
+            titles[selectedCategory][0];
+
+        pageDescription.textContent =
+            titles[selectedCategory][1];
+
+    }
+
+}
+
+
+/* =====================================
+   DISPLAY SUBCATEGORY CARDS
+===================================== */
+
+function displaySubcategories() {
+
+    const categories =
+        subcategories[selectedCategory];
+
+
+    if (!categories) {
+
+        subcategorySection.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    subcategorySection.style.display =
+        "block";
+
+
+    subcategoryHeading.textContent =
+        selectedCategory === "WOMEN"
+            ? "Shop by Category"
+            : "Explore Men's Categories";
+
+
+    subcategoryDescription.textContent =
+        selectedCategory === "WOMEN"
+            ? "Explore our latest women's styles."
+            : "Explore our latest men's styles.";
+
+
+    subcategoryGrid.innerHTML = "";
+
+
+    categories.forEach(category => {
+
+        const card =
+            document.createElement("button");
+
+        card.type = "button";
+
+        card.className = "subcategory-card";
+
+
+        if (
+            selectedSubcategory.toLowerCase() ===
+            category.name.toLowerCase()
+        ) {
+
+            card.classList.add("active");
+
+        }
+
+
+        card.innerHTML = `
+
+            <img
+                src="${category.image}"
+                alt="${category.name}"
+                onerror="this.src='https://placehold.co/400x500?text=ShopEase'"
+            >
+
+            <span>${category.name}</span>
+
+        `;
+
+
+        card.addEventListener("click", () => {
+
+            selectSubcategory(category.name);
+
+        });
+
+
+        subcategoryGrid.appendChild(card);
+
+    });
+
+
+    subcategoryClear.classList.toggle(
+        "show",
+        selectedSubcategory !== ""
+    );
+
+}
+
+
+/* =====================================
+   SELECT SUBCATEGORY
+===================================== */
+
+function selectSubcategory(name) {
+
+    selectedSubcategory = name;
+
+
+    const params = new URLSearchParams();
+
+    params.set("category", selectedCategory);
+
+    params.set("subcategory", name);
+
+
+    window.history.pushState(
+        {},
+        "",
+        "products.html?" + params.toString()
+    );
+
+
+    displaySubcategories();
+
+    applyFilters();
+
+}
+
+
+/* =====================================
+   CLEAR SUBCATEGORY
+===================================== */
+
+subcategoryClear.addEventListener(
+    "click",
+    function() {
+
+        selectedSubcategory = "";
+
+
+        const params = new URLSearchParams();
+
+        params.set("category", selectedCategory);
+
+
+        window.history.pushState(
+            {},
+            "",
+            "products.html?" + params.toString()
+        );
+
+
+        displaySubcategories();
+
+        applyFilters();
+
+    }
+);
+
+
+/* =====================================
+   CHECK SUBCATEGORY PRODUCT
+===================================== */
+
+function matchesSubcategory(product) {
+
+    if (!selectedSubcategory) {
+
+        return true;
+
+    }
+
+
+    const categories =
+        subcategories[selectedCategory] || [];
+
+
+    const selected =
+        categories.find(category =>
+            category.name.toLowerCase() ===
+            selectedSubcategory.toLowerCase()
+        );
+
+
+    if (!selected) {
+
+        return true;
+
+    }
+
+
+    const productName =
+        String(product.name || "").toLowerCase();
+
+
+    return selected.keywords.some(keyword =>
+        productName.includes(keyword.toLowerCase())
+    );
+
+}
+
+
+/* =====================================
+   LOAD PRODUCTS
+===================================== */
+
+async function loadProducts() {
+
+    try {
+
+        const response =
+            await fetch(API_URL);
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load products"
+            );
+
+        }
+
+
+        allProducts = await response.json();
+
+
+        document
+            .querySelectorAll(".category-filter")
+            .forEach(checkbox => {
+
+                checkbox.checked =
+                    checkbox.value.toUpperCase() ===
+                    selectedCategory;
+
+            });
+
+
+        displaySubcategories();
+
+        applyFilters();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+
+        productsGrid.innerHTML = "";
+
+        noProducts.style.display = "block";
+
+        noProducts.innerHTML = `
+
+            <h2>Unable to load products</h2>
+
+            <p>
+                Make sure the Spring Boot backend is running.
+            </p>
+
+        `;
+
+
+        productCount.textContent = "0 Products";
+
+    }
+
+}
+
+
+/* =====================================
+   DISPLAY PRODUCTS
+===================================== */
+
+function displayProducts() {
+
+    productsGrid.innerHTML = "";
+
+
+    if (filteredProducts.length === 0) {
+
+        noProducts.style.display = "block";
+
+        productCount.textContent = "0 Products";
+
+        return;
+
+    }
+
+
+    noProducts.style.display = "none";
+
+
+    productCount.textContent =
+        `${filteredProducts.length} Products`;
+
+
+    filteredProducts.forEach(product => {
+
+        const card =
+            document.createElement("article");
+
+        card.className = "product-card";
+
+
+        const image =
+            product.imageUrl ||
+            "https://placehold.co/500x600?text=ShopEase";
+
+
+        card.innerHTML = `
+
+            <div class="product-image-wrapper">
+
+                <span class="new-badge">
+                    NEW
+                </span>
+
+                <img
+                    class="product-image"
+                    src="${image}"
+                    alt="${product.name || "Product"}"
+                    onerror="this.src='https://placehold.co/500x600?text=ShopEase'"
+                >
+
+                <button
+                    class="wishlist-button"
+                    type="button"
+                    onclick="addToWishlist(${product.id})"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    ${product.category || ""}
+                </p>
+
+                <h3>
+                    ${product.name || "Product"}
+                </h3>
+
+                <p class="product-price">
+                    ${formatPrice(product.price)}
+                </p>
+
+                <button
+                    class="view-product"
+                    type="button"
+                    onclick="viewProduct(${product.id})"
+                >
+                    VIEW PRODUCT
+                </button>
+
+            </div>
+
+        `;
+
+
+        productsGrid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================
+   VIEW PRODUCT
+===================================== */
+
+function viewProduct(id) {
+
+    window.location.href =
+        `product-details.html?id=${id}`;
+
+}
+
+
+/* =====================================
+   WISHLIST
+===================================== */
+
+function addToWishlist(id) {
+
+    let wishlist =
+        JSON.parse(
+            localStorage.getItem("wishlist")
+        ) || [];
+
+
+    if (!wishlist.includes(id)) {
+
+        wishlist.push(id);
+
+
+        localStorage.setItem(
+            "wishlist",
+            JSON.stringify(wishlist)
+        );
+
+
+        alert("Added to wishlist");
+
+    }
+
+    else {
+
+        alert("Already in wishlist");
+
+    }
+
+}
+
+
+/* =====================================
+   APPLY FILTERS
+===================================== */
+
+function applyFilters() {
+
+    const selectedCategories =
+        Array.from(
+            document.querySelectorAll(
+                ".category-filter:checked"
+            )
+        ).map(checkbox =>
+            checkbox.value.toLowerCase()
+        );
+
+
+    const selectedPrices =
+        Array.from(
+            document.querySelectorAll(
+                ".price-filter:checked"
+            )
+        ).map(checkbox =>
+            checkbox.value
+        );
+
+
+    filteredProducts = allProducts.filter(product => {
+
+        const category =
+            String(product.category || "").toLowerCase();
+
+
+        const price =
+            Number(product.price || 0);
+
+
+        const categoryMatch =
+            selectedCategories.length === 0 ||
+            selectedCategories.includes(category);
+
+
+        let priceMatch =
+            selectedPrices.length === 0;
+
+
+        if (
+            selectedPrices.includes("under1000") &&
+            price < 1000
+        ) {
+
+            priceMatch = true;
+
+        }
+
+
+        if (
+            selectedPrices.includes("1000-2000") &&
+            price >= 1000 &&
+            price <= 2000
+        ) {
+
+            priceMatch = true;
+
+        }
+
+
+        if (
+            selectedPrices.includes("2000-3000") &&
+            price > 2000 &&
+            price <= 3000
+        ) {
+
+            priceMatch = true;
+
+        }
+
+
+        if (
+            selectedPrices.includes("above3000") &&
+            price > 3000
+        ) {
+
+            priceMatch = true;
+
+        }
+
+
+        const subcategoryMatch =
+            matchesSubcategory(product);
+
+
+        return (
+            categoryMatch &&
+            priceMatch &&
+            subcategoryMatch
+        );
+
+    });
+
+
+    applySorting();
+
+}
+
+
+/* =====================================
+   SORT PRODUCTS
+===================================== */
+
+function applySorting() {
+
+    const sortValue = sortProducts.value;
+
+
+    if (sortValue === "low") {
+
+        filteredProducts.sort((a, b) =>
+            Number(a.price) - Number(b.price)
+        );
+
+    }
+
+
+    if (sortValue === "high") {
+
+        filteredProducts.sort((a, b) =>
+            Number(b.price) - Number(a.price)
+        );
+
+    }
+
+
+    if (sortValue === "name") {
+
+        filteredProducts.sort((a, b) =>
+            String(a.name || "").localeCompare(
+                String(b.name || "")
+            )
+        );
+
+    }
+
+
+    displayProducts();
+
+}
+
+
+/* =====================================
+   FILTER EVENTS
+===================================== */
+
+document
+    .querySelectorAll(".category-filter")
+    .forEach(checkbox => {
+
+        checkbox.addEventListener(
+            "change",
+            applyFilters
+        );
+
+    });
+
+
+document
+    .querySelectorAll(".price-filter")
+    .forEach(checkbox => {
+
+        checkbox.addEventListener(
+            "change",
+            applyFilters
+        );
+
+    });
+
+
+sortProducts.addEventListener(
+    "change",
+    applySorting
+);
+
+
+/* =====================================
+   START
+===================================== */
+
+setPageTitle();
+
+loadProducts();
+
+</script>
+
+</body>
+</html>

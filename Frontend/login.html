@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f4ef;
+            color: #211b17;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .site-header {
+            width: 100%;
+            min-height: 78px;
+
+            background: #faf7f3;
+
+            border-bottom: 1px solid #ded7d0;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 5%;
+
+            gap: 40px;
+        }
+
+        .logo {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 29px;
+
+            letter-spacing: 6px;
+
+            white-space: nowrap;
+        }
+
+        .site-header nav {
+            flex: 1;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+        .site-header nav a {
+            font-size: 11px;
+
+            letter-spacing: 1.5px;
+
+            white-space: nowrap;
+
+            transition: color 0.2s ease;
+        }
+
+        .site-header nav a:hover {
+            color: #9a6b45;
+        }
+
+        .header-icons {
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+        }
+
+        .header-icons a {
+            font-size: 20px;
+        }
+
+
+        /* =========================
+           LOGIN PAGE
+        ========================= */
+
+        .login-page {
+            min-height: calc(100vh - 78px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 50px 20px;
+        }
+
+
+        .login-container {
+            width: 100%;
+
+            max-width: 950px;
+
+            min-height: 560px;
+
+            background: #faf7f3;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            box-shadow:
+                0 15px 45px rgba(45, 34, 25, 0.08);
+        }
+
+
+        /* =========================
+           LEFT IMAGE
+        ========================= */
+
+        .login-image {
+
+            position: relative;
+
+            min-height: 560px;
+
+            background-image:
+                linear-gradient(
+                    rgba(40, 29, 21, 0.10),
+                    rgba(40, 29, 21, 0.25)
+                ),
+                url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=90");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+
+        .login-image-content {
+
+            position: absolute;
+
+            left: 40px;
+
+            right: 40px;
+
+            bottom: 45px;
+
+            color: white;
+        }
+
+
+        .login-image-content p {
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .login-image-content h2 {
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: 38px;
+
+            font-weight: 400;
+
+            line-height: 1.1;
+        }
+
+
+        /* =========================
+           RIGHT LOGIN AREA
+        ========================= */
+
+        .login-form-area {
+
+            padding: 65px 60px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+
+        .login-label {
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+
+            color: #88786c;
+
+            margin-bottom: 15px;
+        }
+
+
+        .login-title {
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: 42px;
+
+            font-weight: 400;
+
+            margin-bottom: 10px;
+        }
+
+
+        .login-subtitle {
+
+            color: #766b64;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-size: 10px;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 8px;
+
+            color: #443a34;
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            height: 48px;
+
+            border: 1px solid #d5cbc2;
+
+            background: #fffdfb;
+
+            padding: 0 14px;
+
+            outline: none;
+
+            font-size: 13px;
+
+            color: #211b17;
+        }
+
+
+        .form-group input:focus {
+
+            border-color: #8d6344;
+
+            box-shadow:
+                0 0 0 1px #8d6344;
+        }
+
+
+        /* =========================
+           PASSWORD ROW
+        ========================= */
+
+        .password-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 8px;
+        }
+
+
+        .password-row label {
+
+            margin-bottom: 0;
+        }
+
+
+        .forgot-password {
+
+            font-size: 10px;
+
+            color: #8d6344;
+
+            cursor: pointer;
+        }
+
+
+        .forgot-password:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================= */
+
+        .login-button {
+
+            width: 100%;
+
+            height: 50px;
+
+            border: none;
+
+            background: #8d6344;
+
+            color: white;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            margin-top: 8px;
+
+            transition:
+                background 0.2s ease;
+        }
+
+
+        .login-button:hover {
+
+            background: #68462f;
+        }
+
+
+        /* =========================
+           MESSAGE
+        ========================= */
+
+        .login-message {
+
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            font-size: 11px;
+
+            text-align: center;
+
+            background: #eee4da;
+
+            color: #68462f;
+        }
+
+
+        /* =========================
+           DIVIDER
+        ========================= */
+
+        .divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin: 25px 0;
+        }
+
+
+        .divider-line {
+
+            flex: 1;
+
+            height: 1px;
+
+            background: #ddd4cc;
+        }
+
+
+        .divider span {
+
+            font-size: 9px;
+
+            color: #88786c;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================
+           CREATE ACCOUNT
+        ========================= */
+
+        .register-text {
+
+            text-align: center;
+
+            font-size: 12px;
+
+            color: #766b64;
+        }
+
+
+        .register-link {
+
+            color: #8d6344;
+
+            font-weight: bold;
+
+            margin-left: 5px;
+        }
+
+
+        .register-link:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .site-header {
+
+                flex-wrap: wrap;
+
+                padding: 18px 5%;
+            }
+
+
+            .site-header nav {
+
+                order: 3;
+
+                flex-basis: 100%;
+
+                overflow-x: auto;
+
+                justify-content: flex-start;
+
+                padding-bottom: 5px;
+            }
+
+
+            .login-container {
+
+                grid-template-columns: 1fr;
+
+                max-width: 550px;
+            }
+
+
+            .login-image {
+
+                min-height: 300px;
+            }
+
+
+            .login-form-area {
+
+                padding: 45px 35px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .logo {
+
+                font-size: 23px;
+            }
+
+
+            .header-icons {
+
+                gap: 10px;
+            }
+
+
+            .login-page {
+
+                padding: 20px 12px;
+            }
+
+
+            .login-image {
+
+                min-height: 250px;
+            }
+
+
+            .login-image-content {
+
+                left: 25px;
+
+                bottom: 25px;
+            }
+
+
+            .login-image-content h2 {
+
+                font-size: 30px;
+            }
+
+
+            .login-form-area {
+
+                padding: 35px 25px;
+            }
+
+
+            .login-title {
+
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="site-header">
+
+
+    <div class="logo">
+        SHOPEASE
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            NEW IN
+        </a>
+
+        <a href="products.html?category=WOMEN">
+            WOMEN
+        </a>
+
+        <a href="products.html?category=MEN">
+            MEN
+        </a>
+
+        <a href="products.html?category=BAGS">
+            BAGS
+        </a>
+
+        <a href="products.html?category=SHOES">
+            SHOES
+        </a>
+
+        <a href="products.html?category=ACCESSORIES">
+            ACCESSORIES
+        </a>
+
+        <a href="products.html?category=SALE">
+            SALE
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="products.html">
+            ⌕
+        </a>
+
+        <a href="#">
+            ♡
+        </a>
+
+        <a href="cart.html">
+            🛍
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<main class="login-page">
+
+
+    <div class="login-container">
+
+
+        <!-- IMAGE -->
+
+        <div class="login-image">
+
+            <div class="login-image-content">
+
+                <p>
+                    WELCOME TO SHOPEASE
+                </p>
+
+                <h2>
+                    Your style,<br>
+                    your story.
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LOGIN FORM -->
+
+        <div class="login-form-area">
+
+
+            <p class="login-label">
+                ACCOUNT
+            </p>
+
+
+            <h1 class="login-title">
+                Welcome Back
+            </h1>
+
+
+            <p class="login-subtitle">
+                Sign in to your ShopEase account
+                to continue shopping.
+            </p>
+
+
+
+            <form id="login-form">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        EMAIL ADDRESS
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <div class="password-row">
+
+                        <label for="password">
+                            PASSWORD
+                        </label>
+
+                        <a
+                            href="#"
+                            class="forgot-password"
+                            id="forgot-password"
+                        >
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- SIGN IN -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    SIGN IN
+                </button>
+
+
+                <div
+                    id="login-message"
+                    class="login-message"
+                ></div>
+
+
+            </form>
+
+
+
+            <!-- OR -->
+
+            <div class="divider">
+
+                <div class="divider-line"></div>
+
+                <span>
+                    OR
+                </span>
+
+                <div class="divider-line"></div>
+
+            </div>
+
+
+
+            <!-- CREATE ACCOUNT -->
+
+            <p class="register-text">
+
+                Don't have an account?
+
+                <a
+                    href="register.html"
+                    class="register-link"
+                >
+                    CREATE ACCOUNT
+                </a>
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+const loginForm =
+    document.getElementById(
+        "login-form"
+    );
+
+
+const loginMessage =
+    document.getElementById(
+        "login-message"
+    );
+
+
+
+/* =========================
+   LOGIN
+========================= */
+
+loginForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+
+        const email =
+            document
+                .getElementById("email")
+                .value
+                .trim();
+
+
+        const password =
+            document
+                .getElementById("password")
+                .value
+                .trim();
+
+
+        if (
+            email === "" ||
+            password === ""
+        ) {
+
+            showMessage(
+                "Please enter your email and password."
+            );
+
+            return;
+        }
+
+
+        /*
+         * TEMPORARY FRONTEND LOGIN
+         *
+         * Later this can be connected
+         * to your Spring Boot backend.
+         */
+
+        localStorage.setItem(
+            "loggedIn",
+            "true"
+        );
+
+
+        localStorage.setItem(
+            "userEmail",
+            email
+        );
+
+
+        showMessage(
+            "Login successful! Redirecting..."
+        );
+
+
+        setTimeout(
+            function() {
+
+                window.location.href =
+                    "index.html";
+
+            },
+            800
+        );
+
+    }
+);
+
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+function showMessage(text) {
+
+    loginMessage.textContent =
+        text;
+
+    loginMessage.style.display =
+        "block";
+}
+
+
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
+
+document
+    .getElementById("forgot-password")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            event.preventDefault();
+
+            showMessage(
+                "Password recovery will be connected next."
+            );
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

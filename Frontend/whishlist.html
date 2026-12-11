@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | Wishlist</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .wishlist-page {
+            width: 86%;
+            max-width: 1400px;
+            margin: 50px auto 90px;
+        }
+
+        .wishlist-header {
+            margin-bottom: 35px;
+        }
+
+        .wishlist-header p {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #77685d;
+            margin-bottom: 12px;
+        }
+
+        .wishlist-header h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 45px;
+            font-weight: 400;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 28px 18px;
+        }
+
+        .wishlist-card {
+            background: #faf7f3;
+        }
+
+        .wishlist-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 390px;
+            overflow: hidden;
+            background: #e5ddd5;
+        }
+
+        .wishlist-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .remove-wishlist {
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,.94);
+            color: #8d6344;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .wishlist-info {
+            padding: 16px 4px;
+        }
+
+        .wishlist-category {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #88786c;
+            margin-bottom: 8px;
+        }
+
+        .wishlist-info h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            font-weight: 400;
+            margin-bottom: 9px;
+        }
+
+        .wishlist-price {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .wishlist-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .wishlist-buttons button {
+            flex: 1;
+            height: 42px;
+            cursor: pointer;
+            font-size: 9px;
+            letter-spacing: 1.2px;
+        }
+
+        .wishlist-view {
+            background: transparent;
+            border: 1px solid #8d6344;
+            color: #68462f;
+        }
+
+        .wishlist-cart {
+            background: #8d6344;
+            border: 1px solid #8d6344;
+            color: white;
+        }
+
+        .empty-wishlist {
+            text-align: center;
+            padding: 100px 20px;
+            display: none;
+        }
+
+        .empty-wishlist h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .empty-wishlist p {
+            color: #776b63;
+            margin-bottom: 25px;
+        }
+
+        .shop-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 45px;
+            padding: 0 30px;
+            background: #8d6344;
+            color: white;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        @media (max-width: 900px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .wishlist-page {
+                width: 92%;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wishlist-image-wrapper {
+                height: 430px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<header class="site-header">
+
+    <a href="index.html" class="logo">
+        SHOPEASE
+    </a>
+
+    <nav>
+        <a href="index.html">NEW IN</a>
+        <a href="products.html?category=WOMEN">WOMEN</a>
+        <a href="products.html?category=MEN">MEN</a>
+        <a href="products.html?category=BAGS">BAGS</a>
+        <a href="products.html?category=SHOES">SHOES</a>
+        <a href="products.html?category=ACCESSORIES">ACCESSORIES</a>
+        <a href="products.html?category=SALE">SALE</a>
+    </nav>
+
+    <div class="header-icons">
+
+        <a href="products.html">⌕</a>
+
+        <a href="login.html">♙</a>
+
+        <a href="wishlist.html">♥</a>
+
+        <a href="cart.html">🛍</a>
+
+    </div>
+
+</header>
+
+
+<main class="wishlist-page">
+
+    <div class="wishlist-header">
+
+        <p>
+            SAVED ITEMS
+        </p>
+
+        <h1>
+            My Wishlist
+        </h1>
+
+    </div>
+
+
+    <div
+        id="wishlist-grid"
+        class="wishlist-grid"
+    ></div>
+
+
+    <div
+        id="empty-wishlist"
+        class="empty-wishlist"
+    >
+
+        <h2>
+            Your wishlist is empty
+        </h2>
+
+        <p>
+            Save your favourite products here.
+        </p>
+
+        <a
+            href="products.html"
+            class="shop-button"
+        >
+            CONTINUE SHOPPING
+        </a>
+
+    </div>
+
+</main>
+
+
+<script>
+
+const wishlistGrid =
+    document.getElementById(
+        "wishlist-grid"
+    );
+
+const emptyWishlist =
+    document.getElementById(
+        "empty-wishlist"
+    );
+
+
+function getWishlist() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "wishlist"
+        )
+    ) || [];
+
+}
+
+
+function saveWishlist(wishlist) {
+
+    localStorage.setItem(
+        "wishlist",
+        JSON.stringify(wishlist)
+    );
+
+}
+
+
+function displayWishlist() {
+
+    const wishlist =
+        getWishlist();
+
+
+    wishlistGrid.innerHTML = "";
+
+
+    if (wishlist.length === 0) {
+
+        wishlistGrid.style.display =
+            "none";
+
+        emptyWishlist.style.display =
+            "block";
+
+        return;
+    }
+
+
+    wishlistGrid.style.display =
+        "grid";
+
+    emptyWishlist.style.display =
+        "none";
+
+
+    wishlist.forEach(product => {
+
+        const card =
+            document.createElement(
+                "article"
+            );
+
+        card.className =
+            "wishlist-card";
+
+
+        const image =
+            product.imageUrl ||
+            "https://via.placeholder.com/500x600?text=ShopEase";
+
+
+        card.innerHTML = `
+
+            <div class="wishlist-image-wrapper">
+
+                <img
+                    class="wishlist-image"
+                    src="${escapeHtml(image)}"
+                    alt="${escapeHtml(product.name || "Product")}"
+                >
+
+                <button
+                    class="remove-wishlist"
+                    type="button"
+                    data-id="${product.id}"
+                    title="Remove from wishlist"
+                >
+                    ♥
+                </button>
+
+            </div>
+
+
+            <div class="wishlist-info">
+
+                <p class="wishlist-category">
+                    ${escapeHtml(product.category || "Collection")}
+                </p>
+
+                <h3>
+                    ${escapeHtml(product.name || "Product")}
+                </h3>
+
+                <p class="wishlist-price">
+                    $${Number(product.price || 0).toFixed(2)}
+                </p>
+
+
+                <div class="wishlist-buttons">
+
+                    <button
+                        class="wishlist-view"
+                        type="button"
+                        data-id="${product.id}"
+                    >
+                        VIEW PRODUCT
+                    </button>
+
+                    <button
+                        class="wishlist-cart"
+                        type="button"
+                        data-id="${product.id}"
+                    >
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+
+        const imageElement =
+            card.querySelector(
+                ".wishlist-image"
+            );
+
+
+        imageElement.addEventListener(
+            "error",
+            function() {
+
+                this.src =
+                    "https://via.placeholder.com/500x600?text=ShopEase";
+
+            }
+        );
+
+
+        /*
+         * REMOVE
+         */
+
+        card.querySelector(
+            ".remove-wishlist"
+        ).addEventListener(
+            "click",
+            function() {
+
+                removeFromWishlist(
+                    product.id
+                );
+
+            }
+        );
+
+
+        /*
+         * VIEW
+         */
+
+        card.querySelector(
+            ".wishlist-view"
+        ).addEventListener(
+            "click",
+            function() {
+
+                window.location.href =
+                    `products-details.html?id=${product.id}`;
+
+            }
+        );
+
+
+        /*
+         * ADD TO CART
+         */
+
+        card.querySelector(
+            ".wishlist-cart"
+        ).addEventListener(
+            "click",
+            function() {
+
+                addToCart(product);
+
+            }
+        );
+
+
+        wishlistGrid.appendChild(
+            card
+        );
+
+    });
+
+}
+
+
+function removeFromWishlist(id) {
+
+    let wishlist =
+        getWishlist();
+
+
+    wishlist =
+        wishlist.filter(
+            item =>
+                Number(item.id) !==
+                Number(id)
+        );
+
+
+    saveWishlist(
+        wishlist
+    );
+
+
+    displayWishlist();
+
+}
+
+
+function addToCart(product) {
+
+    let cart =
+        JSON.parse(
+            localStorage.getItem(
+                "cart"
+            )
+        ) || [];
+
+
+    const existing =
+        cart.find(
+            item =>
+                Number(item.id) ===
+                Number(product.id)
+        );
+
+
+    if (existing) {
+
+        existing.quantity =
+            Number(existing.quantity || 1) + 1;
+
+    }
+
+    else {
+
+        cart.push({
+
+            id: product.id,
+
+            name: product.name,
+
+            price: product.price,
+
+            imageUrl: product.imageUrl,
+
+            category: product.category,
+
+            quantity: 1
+
+        });
+
+    }
+
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+
+    alert(
+        product.name +
+        " added to cart"
+    );
+
+}
+
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+displayWishlist();
+
+</script>
+
+</body>
+
+</html>

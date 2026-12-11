@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ShopEase | Budget Guardian</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .budget-page {
+            width: 86%;
+            max-width: 1100px;
+            margin: 50px auto 80px;
+        }
+
+        .budget-hero {
+            background: #eee4da;
+            padding: 45px;
+            margin-bottom: 35px;
+        }
+
+        .budget-hero p {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #77685d;
+            margin-bottom: 12px;
+        }
+
+        .budget-hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 42px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .budget-hero span {
+            color: #776b63;
+            font-size: 14px;
+        }
+
+        .budget-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .budget-card {
+            background: #faf7f3;
+            border: 1px solid #ddd4cc;
+            padding: 30px;
+        }
+
+        .budget-card h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .budget-form label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #665b53;
+            margin-bottom: 8px;
+        }
+
+        .budget-form input {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #d5cbc2;
+            background: #fffdfa;
+            padding: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .budget-form input:focus {
+            border-color: #8d6344;
+        }
+
+        .budget-button {
+            width: 100%;
+            height: 48px;
+            margin-top: 20px;
+            background: #8d6344;
+            border: 1px solid #8d6344;
+            color: white;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .budget-button:hover {
+            background: #68462f;
+        }
+
+        .budget-status {
+            grid-column: 1 / -1;
+        }
+
+        .budget-numbers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .number-box {
+            background: #f1ebe5;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .number-box p {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #776b63;
+            margin-bottom: 10px;
+        }
+
+        .number-box strong {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+            font-weight: 400;
+        }
+
+        .progress-container {
+            margin-top: 25px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 14px;
+            background: #e2d9d1;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #8d6344;
+            transition: width 0.4s ease;
+        }
+
+        .guardian-message {
+            margin-top: 22px;
+            padding: 18px;
+            background: #f1ebe5;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .guardian-message.warning {
+            background: #eee4da;
+        }
+
+        .guardian-message.danger {
+            background: #e7d4ce;
+        }
+
+        .guardian-message.safe {
+            background: #e8e4dc;
+        }
+
+        .expense-list {
+            margin-top: 10px;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2d9d1;
+            font-size: 13px;
+        }
+
+        .expense-item-name {
+            flex: 1;
+        }
+
+        .expense-item-date {
+            color: #88786c;
+            font-size: 11px;
+        }
+
+        .expense-item-price {
+            white-space: nowrap;
+        }
+
+        .empty-expenses {
+            color: #776b63;
+            font-size: 13px;
+            padding: 20px 0;
+        }
+
+        .reset-button {
+            margin-top: 15px;
+            background: transparent;
+            border: 1px solid #8d6344;
+            color: #68462f;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .reset-button:hover {
+            background: #eee4da;
+        }
+
+        @media (max-width: 800px) {
+
+            .budget-page {
+                width: 92%;
+            }
+
+            .budget-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .budget-status {
+                grid-column: auto;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .budget-hero {
+                padding: 30px 25px;
+            }
+
+            .budget-hero h1 {
+                font-size: 34px;
+            }
+
+            .budget-numbers {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="site-header">
+
+    <a href="index.html" class="logo">
+        SHOPEASE
+    </a>
+
+
+    <nav>
+
+        <a href="index.html">
+            NEW IN
+        </a>
+
+        <a href="products.html?category=WOMEN">
+            WOMEN
+        </a>
+
+        <a href="products.html?category=MEN">
+            MEN
+        </a>
+
+        <a href="products.html?category=BAGS">
+            BAGS
+        </a>
+
+        <a href="products.html?category=SHOES">
+            SHOES
+        </a>
+
+        <a href="products.html?category=ACCESSORIES">
+            ACCESSORIES
+        </a>
+
+        <a href="products.html?category=SALE">
+            SALE
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="products.html">
+            ⌕
+        </a>
+
+        <a href="profile.html">
+            ♙
+        </a>
+
+        <a href="wishlist.html">
+            ♡
+        </a>
+
+        <a href="cart.html">
+            🛍
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     PAGE
+========================================= -->
+
+<main class="budget-page">
+
+
+    <!-- HERO -->
+
+    <section class="budget-hero">
+
+        <p>
+            SMART SHOPPING
+        </p>
+
+        <h1>
+            Budget Guardian
+        </h1>
+
+        <span>
+            Keep track of your monthly ShopEase spending
+            and stay within your budget.
+        </span>
+
+    </section>
+
+
+
+    <div class="budget-grid">
+
+
+        <!-- =================================
+             SET BUDGET
+        ================================== -->
+
+        <section class="budget-card">
+
+            <h2>
+                Monthly Budget
+            </h2>
+
+
+            <form
+                id="budget-form"
+                class="budget-form"
+            >
+
+                <label for="budget">
+                    Set Your Monthly Budget
+                </label>
+
+
+                <input
+                    type="number"
+                    id="budget"
+                    min="0"
+                    step="100"
+                    placeholder="Example: 10000"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="budget-button"
+                >
+                    SAVE BUDGET
+                </button>
+
+            </form>
+
+
+            <button
+                type="button"
+                id="reset-budget"
+                class="reset-button"
+            >
+                RESET BUDGET
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================
+             CURRENT MONTH
+        ================================== -->
+
+        <section class="budget-card">
+
+            <h2>
+                This Month
+            </h2>
+
+
+            <div class="number-box">
+
+                <p>
+                    Month
+                </p>
+
+                <strong id="current-month">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div
+                id="guardian-message"
+                class="guardian-message safe"
+            >
+                Set a budget to activate Budget Guardian.
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             STATUS
+        ================================== -->
+
+        <section
+            class="budget-card budget-status"
+        >
+
+            <h2>
+                Spending Overview
+            </h2>
+
+
+            <div class="budget-numbers">
+
+
+                <div class="number-box">
+
+                    <p>
+                        Monthly Budget
+                    </p>
+
+                    <strong id="budget-display">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="number-box">
+
+                    <p>
+                        Spent
+                    </p>
+
+                    <strong id="spent-display">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="number-box">
+
+                    <p>
+                        Remaining
+                    </p>
+
+                    <strong id="remaining-display">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="progress-container">
+
+                <div class="progress-header">
+
+                    <span>
+                        Budget Used
+                    </span>
+
+                    <span id="percentage">
+                        0%
+                    </span>
+
+                </div>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progress-fill"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                id="status-message"
+                class="guardian-message safe"
+            >
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             EXPENSES
+        ================================== -->
+
+        <section class="budget-card budget-status">
+
+            <h2>
+                Recent Spending
+            </h2>
+
+
+            <div
+                id="expense-list"
+                class="expense-list"
+            >
+            </div>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+
+/* =========================================
+   INR FORMAT
+========================================= */
+
+function formatINR(amount) {
+
+    return new Intl.NumberFormat(
+        "en-IN",
+        {
+            style: "currency",
+            currency: "INR",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    ).format(
+        Number(amount) || 0
+    );
+
+}
+
+
+
+/* =========================================
+   MONTH KEY
+========================================= */
+
+function getCurrentMonthKey() {
+
+    const date =
+        new Date();
+
+    return (
+        date.getFullYear() +
+        "-" +
+        String(
+            date.getMonth() + 1
+        ).padStart(2, "0")
+    );
+
+}
+
+
+
+/* =========================================
+   MONTH NAME
+========================================= */
+
+function getCurrentMonthName() {
+
+    return new Date()
+        .toLocaleDateString(
+            "en-IN",
+            {
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+}
+
+
+
+/* =========================================
+   GET ORDERS
+========================================= */
+
+function getOrders() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "orders"
+        )
+    ) || [];
+
+}
+
+
+
+/* =========================================
+   GET MONTHLY SPENDING
+========================================= */
+
+function getMonthlySpending() {
+
+    const currentMonth =
+        getCurrentMonthKey();
+
+
+    const orders =
+        getOrders();
+
+
+    let spending = 0;
+
+
+    orders.forEach(
+        order => {
+
+            let orderDate;
+
+
+            if (
+                order.createdAt
+            ) {
+
+                orderDate =
+                    new Date(
+                        order.createdAt
+                    );
+
+            }
+
+            else {
+
+                return;
+
+            }
+
+
+            if (
+                isNaN(
+                    orderDate.getTime()
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            const orderMonth =
+                orderDate.getFullYear() +
+                "-" +
+                String(
+                    orderDate.getMonth() + 1
+                ).padStart(2, "0");
+
+
+            if (
+                orderMonth ===
+                currentMonth
+            ) {
+
+                spending +=
+                    Number(
+                        order.total || 0
+                    );
+
+            }
+
+        }
+    );
+
+
+    return spending;
+
+}
+
+
+
+/* =========================================
+   LOAD BUDGET
+========================================= */
+
+function getBudget() {
+
+    return Number(
+        localStorage.getItem(
+            "monthlyBudget"
+        )
+    ) || 0;
+
+}
+
+
+
+/* =========================================
+   SAVE BUDGET
+========================================= */
+
+document
+    .getElementById(
+        "budget-form"
+    )
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const budget =
+                Number(
+                    document.getElementById(
+                        "budget"
+                    ).value
+                );
+
+
+            if (
+                budget <= 0
+            ) {
+
+                alert(
+                    "Please enter a valid budget."
+                );
+
+                return;
+
+            }
+
+
+            localStorage.setItem(
+                "monthlyBudget",
+                budget
+            );
+
+
+            updateGuardian();
+
+
+            alert(
+                "Your monthly budget has been saved."
+            );
+
+        }
+    );
+
+
+
+/* =========================================
+   RESET BUDGET
+========================================= */
+
+document
+    .getElementById(
+        "reset-budget"
+    )
+    .addEventListener(
+        "click",
+        function() {
+
+            const confirmReset =
+                confirm(
+                    "Are you sure you want to reset your monthly budget?"
+                );
+
+
+            if (
+                !confirmReset
+            ) {
+
+                return;
+
+            }
+
+
+            localStorage.removeItem(
+                "monthlyBudget"
+            );
+
+
+            updateGuardian();
+
+        }
+    );
+
+
+
+/* =========================================
+   UPDATE GUARDIAN
+========================================= */
+
+function updateGuardian() {
+
+
+    const budget =
+        getBudget();
+
+
+    const spent =
+        getMonthlySpending();
+
+
+    const remaining =
+        budget - spent;
+
+
+    let percentage =
+        0;
+
+
+    if (
+        budget > 0
+    ) {
+
+        percentage =
+            (spent / budget) * 100;
+
+    }
+
+
+    /* DISPLAY */
+
+    document.getElementById(
+        "budget-display"
+    ).textContent =
+        formatINR(budget);
+
+
+    document.getElementById(
+        "spent-display"
+    ).textContent =
+        formatINR(spent);
+
+
+    document.getElementById(
+        "remaining-display"
+    ).textContent =
+        formatINR(
+            Math.max(
+                remaining,
+                0
+            )
+        );
+
+
+    document.getElementById(
+        "percentage"
+    ).textContent =
+        Math.round(
+            percentage
+        ) + "%";
+
+
+    const progress =
+        document.getElementById(
+            "progress-fill"
+        );
+
+
+    progress.style.width =
+        Math.min(
+            percentage,
+            100
+        ) + "%";
+
+
+
+    /* MESSAGE */
+
+    const message =
+        document.getElementById(
+            "status-message"
+        );
+
+
+    const guardianMessage =
+        document.getElementById(
+            "guardian-message"
+        );
+
+
+    message.className =
+        "guardian-message";
+
+
+    guardianMessage.className =
+        "guardian-message";
+
+
+    if (
+        budget <= 0
+    ) {
+
+        message.classList.add(
+            "safe"
+        );
+
+        guardianMessage.classList.add(
+            "safe"
+        );
+
+
+        message.textContent =
+            "Set your monthly budget to let Budget Guardian monitor your spending.";
+
+
+        guardianMessage.textContent =
+            "Budget Guardian is waiting for your monthly budget.";
+
+        return;
+
+    }
+
+
+
+    /* OVER BUDGET */
+
+    if (
+        spent >= budget
+    ) {
+
+        message.classList.add(
+            "danger"
+        );
+
+        guardianMessage.classList.add(
+            "danger"
+        );
+
+
+        const exceeded =
+            spent - budget;
+
+
+        message.innerHTML =
+            `
+                ⚠️ <strong>
+                    Budget exceeded!
+                </strong>
+                You have spent
+                ${formatINR(spent)}
+                this month, which is
+                ${formatINR(exceeded)}
+                over your budget.
+            `;
+
+
+        guardianMessage.innerHTML =
+            `
+                ⚠️ <strong>
+                    Budget Guardian Alert
+                </strong><br>
+                You have exceeded your monthly
+                budget by
+                ${formatINR(exceeded)}.
+            `;
+
+
+        return;
+
+    }
+
+
+
+    /* 80% WARNING */
+
+    if (
+        percentage >= 80
+    ) {
+
+        message.classList.add(
+            "warning"
+        );
+
+        guardianMessage.classList.add(
+            "warning"
+        );
+
+
+        message.innerHTML =
+            `
+                ⚠️ <strong>
+                    You're getting close to your limit.
+                </strong>
+                You have used
+                ${Math.round(percentage)}%
+                of your monthly budget.
+                Only
+                ${formatINR(remaining)}
+                remains.
+            `;
+
+
+        guardianMessage.innerHTML =
+            `
+                ⚠️ <strong>
+                    Budget Guardian Warning
+                </strong><br>
+                You have used
+                ${Math.round(percentage)}%
+                of your budget.
+                ${formatINR(remaining)}
+                remains.
+            `;
+
+
+        return;
+
+    }
+
+
+
+    /* 50% INFORMATION */
+
+    if (
+        percentage >= 50
+    ) {
+
+        message.classList.add(
+            "warning"
+        );
+
+
+        guardianMessage.classList.add(
+            "warning"
+        );
+
+
+        message.innerHTML =
+            `
+                You're halfway through your budget.
+                You have
+                ${formatINR(remaining)}
+                remaining this month.
+            `;
+
+
+        guardianMessage.innerHTML =
+            `
+                <strong>
+                    You're doing well.
+                </strong><br>
+                You still have
+                ${formatINR(remaining)}
+                available.
+            `;
+
+
+        return;
+
+    }
+
+
+
+    /* SAFE */
+
+    message.classList.add(
+        "safe"
+    );
+
+
+    guardianMessage.classList.add(
+        "safe"
+    );
+
+
+    message.innerHTML =
+        `
+            ✓ <strong>
+                You're within budget.
+            </strong>
+            You have spent
+            ${formatINR(spent)}
+            and have
+            ${formatINR(remaining)}
+            remaining.
+        `;
+
+
+    guardianMessage.innerHTML =
+        `
+            ✓ <strong>
+                Budget Guardian says you're on track.
+            </strong><br>
+            You have
+            ${formatINR(remaining)}
+            remaining.
+        `;
+
+}
+
+
+
+/* =========================================
+   DISPLAY RECENT EXPENSES
+========================================= */
+
+function displayExpenses() {
+
+
+    const expenseList =
+        document.getElementById(
+            "expense-list"
+        );
+
+
+    const currentMonth =
+        getCurrentMonthKey();
+
+
+    const orders =
+        getOrders();
+
+
+    const monthlyOrders =
+        orders.filter(
+            order => {
+
+                if (
+                    !order.createdAt
+                ) {
+
+                    return false;
+
+                }
+
+
+                const date =
+                    new Date(
+                        order.createdAt
+                    );
+
+
+                if (
+                    isNaN(
+                        date.getTime()
+                    )
+                ) {
+
+                    return false;
+
+                }
+
+
+                const month =
+                    date.getFullYear() +
+                    "-" +
+                    String(
+                        date.getMonth() + 1
+                    ).padStart(2, "0");
+
+
+                return (
+                    month ===
+                    currentMonth
+                );
+
+            }
+        );
+
+
+    if (
+        monthlyOrders.length === 0
+    ) {
+
+        expenseList.innerHTML = `
+
+            <div class="empty-expenses">
+
+                No spending recorded this month.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    expenseList.innerHTML = "";
+
+
+    monthlyOrders.forEach(
+        order => {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "expense-item";
+
+
+            const date =
+                new Date(
+                    order.createdAt
+                )
+                .toLocaleDateString(
+                    "en-IN"
+                );
+
+
+            div.innerHTML = `
+
+                <div class="expense-item-name">
+
+                    <strong>
+                        Order ${order.orderNumber || ""}
+                    </strong>
+
+                    <div class="expense-item-date">
+
+                        ${date}
+
+                    </div>
+
+                </div>
+
+
+                <div class="expense-item-price">
+
+                    ${formatINR(
+                        order.total || 0
+                    )}
+
+                </div>
+
+            `;
+
+
+            expenseList.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================
+   CURRENT MONTH
+========================================= */
+
+document.getElementById(
+    "current-month"
+).textContent =
+    getCurrentMonthName();
+
+
+
+/* =========================================
+   PUT CURRENT BUDGET IN INPUT
+========================================= */
+
+const savedBudget =
+    getBudget();
+
+
+if (
+    savedBudget > 0
+) {
+
+    document.getElementById(
+        "budget"
+    ).value =
+        savedBudget;
+
+}
+
+
+
+/* =========================================
+   START
+========================================= */
+
+updateGuardian();
+
+displayExpenses();
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ShopEase | Payment</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .payment-page {
+            width: 86%;
+            max-width: 1050px;
+            margin: 50px auto 80px;
+        }
+
+        .payment-title {
+            background: #eee4da;
+            padding: 45px;
+            margin-bottom: 35px;
+        }
+
+        .payment-title p {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #77685d;
+            margin-bottom: 12px;
+        }
+
+        .payment-title h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 42px;
+            font-weight: 400;
+        }
+
+        .payment-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 35px;
+        }
+
+        .payment-box,
+        .payment-summary {
+            background: #faf7f3;
+            border: 1px solid #ddd4cc;
+            padding: 30px;
+        }
+
+        .payment-box h2,
+        .payment-summary h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #d5cbc2;
+            padding: 18px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .payment-option:hover {
+            border-color: #8d6344;
+        }
+
+        .payment-option input {
+            accent-color: #8d6344;
+        }
+
+        .payment-option-content strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .payment-option-content span {
+            font-size: 11px;
+            color: #776b63;
+        }
+
+        .address-box {
+            background: #f1ebe5;
+            padding: 18px;
+            margin-bottom: 25px;
+            font-size: 12px;
+            line-height: 1.7;
+            color: #625850;
+        }
+
+        .address-box strong {
+            display: block;
+            color: #211b17;
+            margin-bottom: 5px;
+        }
+
+        .pay-button {
+            width: 100%;
+            height: 50px;
+            background: #8d6344;
+            border: 1px solid #8d6344;
+            color: white;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin-top: 20px;
+        }
+
+        .pay-button:hover {
+            background: #68462f;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2d9d1;
+            font-size: 13px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 21px;
+        }
+
+        .empty-payment {
+            text-align: center;
+            padding: 70px 20px;
+            background: #faf7f3;
+            border: 1px solid #ddd4cc;
+        }
+
+        .empty-payment h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .empty-payment p {
+            color: #776b63;
+            margin-bottom: 25px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 25px;
+            height: 48px;
+            background: #8d6344;
+            color: white;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .back-button:hover {
+            background: #68462f;
+        }
+
+        @media (max-width: 800px) {
+
+            .payment-page {
+                width: 92%;
+            }
+
+            .payment-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .payment-title {
+                padding: 30px 25px;
+            }
+
+            .payment-title h1 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="site-header">
+
+    <a href="index.html" class="logo">
+        SHOPEASE
+    </a>
+
+
+    <nav>
+
+        <a href="index.html">
+            NEW IN
+        </a>
+
+        <a href="products.html?category=WOMEN">
+            WOMEN
+        </a>
+
+        <a href="products.html?category=MEN">
+            MEN
+        </a>
+
+        <a href="products.html?category=BAGS">
+            BAGS
+        </a>
+
+        <a href="products.html?category=SHOES">
+            SHOES
+        </a>
+
+        <a href="products.html?category=ACCESSORIES">
+            ACCESSORIES
+        </a>
+
+        <a href="products.html?category=SALE">
+            SALE
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="products.html">
+            ⌕
+        </a>
+
+        <a href="profile.html">
+            ♙
+        </a>
+
+        <a href="wishlist.html">
+            ♡
+        </a>
+
+        <a href="cart.html">
+            🛍
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     PAYMENT PAGE
+========================================= -->
+
+<main class="payment-page">
+
+
+    <!-- =====================================
+         TITLE
+    ====================================== -->
+
+    <section class="payment-title">
+
+        <p>
+            CHECKOUT
+        </p>
+
+        <h1>
+            Payment
+        </h1>
+
+    </section>
+
+
+
+    <!-- =====================================
+         PAYMENT CONTENT
+    ====================================== -->
+
+    <div
+        id="payment-content"
+        class="payment-layout"
+    >
+
+
+        <!-- =================================
+             PAYMENT BOX
+        ================================== -->
+
+        <section class="payment-box">
+
+
+            <h2>
+                Delivery Address
+            </h2>
+
+
+            <div
+                id="address-display"
+                class="address-box"
+            >
+            </div>
+
+
+
+            <h2>
+                Payment Method
+            </h2>
+
+
+
+            <!-- CARD -->
+
+            <label class="payment-option">
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="card"
+                    checked
+                >
+
+                <div class="payment-option-content">
+
+                    <strong>
+                        Credit / Debit Card
+                    </strong>
+
+                    <span>
+                        Secure card payment
+                    </span>
+
+                </div>
+
+            </label>
+
+
+
+            <!-- UPI -->
+
+            <label class="payment-option">
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="upi"
+                >
+
+                <div class="payment-option-content">
+
+                    <strong>
+                        UPI
+                    </strong>
+
+                    <span>
+                        Pay using UPI
+                    </span>
+
+                </div>
+
+            </label>
+
+
+
+            <!-- COD -->
+
+            <label class="payment-option">
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="cod"
+                >
+
+                <div class="payment-option-content">
+
+                    <strong>
+                        Cash on Delivery
+                    </strong>
+
+                    <span>
+                        Pay when your order arrives
+                    </span>
+
+                </div>
+
+            </label>
+
+
+
+            <!-- PLACE ORDER -->
+
+            <button
+                id="place-order"
+                class="pay-button"
+                type="button"
+            >
+                PLACE ORDER
+            </button>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             ORDER SUMMARY
+        ================================== -->
+
+        <aside class="payment-summary">
+
+
+            <h2>
+                Order Summary
+            </h2>
+
+
+
+            <div class="summary-line">
+
+                <span>
+                    Items
+                </span>
+
+                <span id="item-count">
+                    0
+                </span>
+
+            </div>
+
+
+
+            <div class="summary-line">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <span id="subtotal">
+                    ₹0.00
+                </span>
+
+            </div>
+
+
+
+            <div class="summary-line">
+
+                <span>
+                    Delivery
+                </span>
+
+                <span>
+                    FREE
+                </span>
+
+            </div>
+
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="total">
+                    ₹0.00
+                </span>
+
+            </div>
+
+
+        </aside>
+
+
+    </div>
+
+
+</main>
+
+
+
+<script>
+
+
+/* =========================================
+   GET CART
+========================================= */
+
+const cart =
+    JSON.parse(
+        localStorage.getItem("cart")
+    ) || [];
+
+
+
+/* =========================================
+   GET DELIVERY ADDRESS
+========================================= */
+
+const address =
+    JSON.parse(
+        localStorage.getItem(
+            "deliveryAddress"
+        )
+    );
+
+
+
+/* =========================================
+   INR FORMATTER
+========================================= */
+
+function formatINR(amount) {
+
+    return new Intl.NumberFormat(
+        "en-IN",
+        {
+            style: "currency",
+            currency: "INR",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    ).format(
+        Number(amount) || 0
+    );
+
+}
+
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+
+/* =========================================
+   DISPLAY ADDRESS
+========================================= */
+
+const addressDisplay =
+    document.getElementById(
+        "address-display"
+    );
+
+
+if (!address) {
+
+    addressDisplay.innerHTML = `
+
+        <strong>
+            No delivery address
+        </strong>
+
+        Please go back and enter
+        your delivery address.
+
+    `;
+
+} else {
+
+    addressDisplay.innerHTML = `
+
+        <strong>
+            ${escapeHtml(
+                address.firstName
+            )}
+            ${escapeHtml(
+                address.lastName
+            )}
+        </strong>
+
+        ${escapeHtml(
+            address.address
+        )}
+        <br>
+
+        ${escapeHtml(
+            address.city
+        )},
+        ${escapeHtml(
+            address.state
+        )}
+        -
+        ${escapeHtml(
+            address.pin
+        )}
+        <br>
+
+        ${escapeHtml(
+            address.country
+        )}
+        <br>
+
+        Phone:
+        ${escapeHtml(
+            address.phone
+        )}
+        <br>
+
+        Email:
+        ${escapeHtml(
+            address.email
+        )}
+
+    `;
+
+}
+
+
+
+/* =========================================
+   CALCULATE TOTAL
+========================================= */
+
+let total = 0;
+
+let itemCount = 0;
+
+
+cart.forEach(item => {
+
+    const quantity =
+        Number(
+            item.quantity || 1
+        );
+
+
+    const price =
+        Number(
+            item.price || 0
+        );
+
+
+    total +=
+        price * quantity;
+
+
+    itemCount +=
+        quantity;
+
+});
+
+
+
+/* =========================================
+   DISPLAY SUMMARY
+========================================= */
+
+document.getElementById(
+    "item-count"
+).textContent =
+    itemCount;
+
+
+document.getElementById(
+    "subtotal"
+).textContent =
+    formatINR(total);
+
+
+document.getElementById(
+    "total"
+).textContent =
+    formatINR(total);
+
+
+
+/* =========================================
+   PLACE ORDER
+========================================= */
+
+document
+    .getElementById(
+        "place-order"
+    )
+    .addEventListener(
+        "click",
+        function() {
+
+
+            /* EMPTY CART */
+
+            if (
+                cart.length === 0
+            ) {
+
+                alert(
+                    "Your cart is empty."
+                );
+
+                window.location.href =
+                    "products.html";
+
+                return;
+
+            }
+
+
+
+            /* NO ADDRESS */
+
+            if (!address) {
+
+                alert(
+                    "Please enter your delivery address."
+                );
+
+                window.location.href =
+                    "checkout.html";
+
+                return;
+
+            }
+
+
+
+            /* PAYMENT METHOD */
+
+            const selectedPayment =
+                document.querySelector(
+                    'input[name="payment"]:checked'
+                );
+
+
+            const paymentMethod =
+                selectedPayment
+                    ? selectedPayment.value
+                    : "cod";
+
+
+
+            /* ORDER NUMBER */
+
+            const orderNumber =
+                "SE-" +
+                Date.now()
+                    .toString()
+                    .slice(-8);
+
+
+
+            /* CREATE ORDER */
+
+            const order = {
+
+                orderNumber:
+                    orderNumber,
+
+                date:
+                    new Date()
+                        .toLocaleDateString(
+                            "en-IN"
+                        ),
+
+                createdAt:
+                    new Date()
+                        .toISOString(),
+
+                status:
+                    "Order Placed",
+
+                paymentMethod:
+                    paymentMethod,
+
+                address:
+                    address,
+
+                items:
+                    cart.map(
+                        item => ({
+
+                            id:
+                                item.id,
+
+                            name:
+                                item.name,
+
+                            price:
+                                Number(
+                                    item.price || 0
+                                ),
+
+                            imageUrl:
+                                item.imageUrl,
+
+                            quantity:
+                                Number(
+                                    item.quantity || 1
+                                )
+
+                        })
+                    ),
+
+                total:
+                    total
+
+            };
+
+
+
+            /* =================================
+               SAVE LATEST ORDER
+            ================================= */
+
+            localStorage.setItem(
+                "latestOrder",
+                JSON.stringify(
+                    order
+                )
+            );
+
+
+
+            /* =================================
+               SAVE ALL ORDERS
+            ================================= */
+
+            let orders =
+                JSON.parse(
+                    localStorage.getItem(
+                        "orders"
+                    )
+                ) || [];
+
+
+            orders.unshift(
+                order
+            );
+
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(
+                    orders
+                )
+            );
+
+
+
+            /* =================================
+               CLEAR CART
+            ================================= */
+
+            localStorage.removeItem(
+                "cart"
+            );
+
+
+
+            /* =================================
+               SAVE ADDRESS
+            ================================= */
+
+            localStorage.setItem(
+                "savedAddress",
+                JSON.stringify(
+                    address
+                )
+            );
+
+
+
+            /* =================================
+               GO TO SUCCESS
+            ================================= */
+
+            window.location.href =
+                "order-success.html";
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>
